@@ -28,6 +28,11 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
+- Keep React responsible for rendering pages and showing loading, empty, and error states. Use the Express API to access data.
+- Keep Express responsible for validating requests, calculating activity points, sorting the leaderboard, and recommending workouts.
+- Use MongoDB for persistence and Mongoose to enforce required fields and defaults, including an empty `members` array for teams.
+- Implement the data models first, then the API, and finally the React pages. Preserve the existing seed behavior when it runs more than once.
+
 Record your plan here before editing code.
 
 - Presentation tier decision:
@@ -39,6 +44,12 @@ Record your plan here before editing code.
 - Workout suggestions approach:
 
 ## Test plan
+
+- Baseline before implementation: backend 1 passed and 8 failed; frontend 0 passed and 15 failed.
+- Data: verify required fields, the default empty `members` array, and that rerunning the seed preserves existing data.
+- API: verify activity and team creation and listing, invalid-input responses, activity points and dates, leaderboard order, and workout suggestions.
+- Frontend: verify API data rendering, workout suggestions for Mona, and loading, empty, and accessible error states.
+- Rerun `npm test --prefix octofit-tracker/backend` and `npm test --prefix octofit-tracker/frontend` after implementation and compare against the baseline.
 
 Record the commands you run and what each failure means.
 
